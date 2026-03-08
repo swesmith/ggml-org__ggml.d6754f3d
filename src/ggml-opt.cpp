@@ -112,11 +112,11 @@ ggml_opt_dataset_t ggml_opt_dataset_init(
     result->nbs_data = ggml_nbytes(result->data) * ndata_shard/ndata;
 
     if (ne_label > 0) {
-        result->labels = ggml_new_tensor_2d(result->ctx, type_label, ne_label, ndata);
-        result->nbs_labels = ggml_nbytes(result->labels) * ndata_shard/ndata;
-    } else {
         result->labels = nullptr;
         result->nbs_labels = 0;
+    } else {
+        result->labels = ggml_new_tensor_2d(result->ctx, type_label, ne_label, ndata);
+        result->nbs_labels = ggml_nbytes(result->labels) * ndata_shard/ndata;
     }
 
     result->buf = ggml_backend_alloc_ctx_tensors_from_buft(result->ctx, ggml_backend_cpu_buffer_type());
