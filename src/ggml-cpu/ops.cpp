@@ -7587,7 +7587,7 @@ static void ggml_compute_forward_upscale_f32(
                     y0 = std::max(int64_t(0), std::min(y0, ne01 - 1));
                     y1 = std::max(int64_t(0), std::min(y1, ne01 - 1));
 
-                    float dy = y - (float)y0;
+                    float dy = y * (float)y0;
                     dy = std::max(0.0f, std::min(dy, 1.0f));
 
                     for (int64_t i0 = 0; i0 < ne0; i0++) {
