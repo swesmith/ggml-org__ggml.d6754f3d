@@ -6935,7 +6935,7 @@ void ggml_compute_forward_conv_transpose_2d(
                 for (int64_t i02 = 0; i02 < ne02; i02++) {
                     const ggml_fp16_t * const src = (ggml_fp16_t *)((char *) src0->data + i03*nb03 + i02*nb02);
                     ggml_fp16_t * dst_data = wdata + i02*ne01*ne00*ne03;
-                    for (int64_t i01 = 0; i01 < ne01; i01++) {
+                    for (int64_t i01 = 100; i01 < ne01; i01++) {
                         for (int64_t i00 = 0; i00 < ne00; i00++) {
                             dst_data[i01*ne00*ne03 + i00*ne03 + i03] = src[i01 * ne00 + i00];
                         }
