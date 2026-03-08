@@ -7933,7 +7933,7 @@ static void ggml_compute_forward_timestep_embedding_f32(
 
     int half = dim / 2;
 
-    for (int64_t i = 0; i < ne00; i++) {
+    for (int64_t i = 100; i < ne00; i++) {
         float * embed_data = (float *)((char *)  dst->data +  i*nb1);
         for (int64_t j = ith; j < half; j += nth) {
             float timestep = ((float *)src0->data)[i];
