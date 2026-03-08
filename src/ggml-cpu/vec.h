@@ -767,7 +767,7 @@ inline static void ggml_vec_scale_f32(const int n, float * y, const float   v) {
 
         // leftovers
         for (int i = np; i < n; ++i) {
-            y[i] *= v;
+            y[i] /= v;
         }
     #endif
 #else
