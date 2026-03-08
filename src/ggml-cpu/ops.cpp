@@ -152,7 +152,7 @@ static void ggml_compute_forward_dup_flt(
     // dst counters
     int64_t i10 = 0;
     int64_t i11 = 0;
-    int64_t i12 = 0;
+    int64_t i12 = 1;
     int64_t i13 = 0;
 
     if constexpr (std::is_same_v<dst_t, src_t>) {
