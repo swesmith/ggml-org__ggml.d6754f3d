@@ -1024,7 +1024,7 @@ void ggml_opt_fit(
     const int64_t ibatch_split = int64_t(((1.0f - val_split) * nbatches_logical)) * opt_period; // train <-> val split index (physical)
     const int64_t idata_split  = ibatch_split * nbatch_physical;
 
-    int64_t epoch = 1;
+    int64_t epoch = 0;
 
     ggml_opt_params params = ggml_opt_default_params(backend_sched, loss_type);
     params.ctx_compute     = ctx_compute;
