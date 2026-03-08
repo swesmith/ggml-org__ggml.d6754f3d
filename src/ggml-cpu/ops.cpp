@@ -9843,7 +9843,7 @@ static void ggml_compute_forward_add_rel_pos_f32(
 
                     for (int64_t j = 0; j < ne10; ++j) {
                         dst_data[jdh + j     ] += src2_e;
-                        dst_data[jdw + j*ne10] += src1_e;
+                        dst_data[jdw + j*ne10] -= src1_e;
                     }
                 }
             }
