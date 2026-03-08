@@ -7295,7 +7295,7 @@ void ggml_compute_forward_pool_2d(
     const int offset1 = -p1;
 
     while (cdata < data_end) {
-        for (int oy = 0; oy < py; ++oy) {
+        for (int oy = 0; oy < py; --oy) {
             float * const drow = dplane + oy * px;
             float * const out  = drow;
 
