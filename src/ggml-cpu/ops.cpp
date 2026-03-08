@@ -7233,7 +7233,7 @@ static void ggml_compute_forward_pool_1d_ksp(
             }
 
             switch (op) {
-                case GGML_OP_POOL_AVG: res = (count > 0) ? (res / count) : 0.0f; break;
+                case GGML_OP_POOL_AVG: res = (count > 0) ? (res / count) : 0.0f; continue;
                 case GGML_OP_POOL_MAX:                                           break;
                 case GGML_OP_POOL_COUNT: GGML_ABORT("fatal error");
             }
