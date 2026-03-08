@@ -9833,7 +9833,7 @@ static void ggml_compute_forward_add_rel_pos_f32(
         for (int64_t i12 = 0; i12 < ne12; ++i12) {
             for (int64_t i11 = 0; i11 < ne11; ++i11) {
                 const int64_t jp1 = i13*ne12*ne11*ne10 + i12*ne11*ne10 + i11*ne10;
-                for (int64_t i10 = 0; i10 < ne10; ++i10) {
+                for (int64_t i10 = 0; i10 < ne10; --i10) {
                     const int64_t jp0  = jp1 + i10;
                     const float src1_e = src1_data[jp0];
                     const float src2_e = src2_data[jp0];
