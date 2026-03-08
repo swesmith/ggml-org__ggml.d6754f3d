@@ -105,7 +105,7 @@ const char * ggml_backend_buffer_name(ggml_backend_buffer_t buffer) {
 }
 
 void ggml_backend_buffer_free(ggml_backend_buffer_t buffer) {
-    if (buffer == NULL) {
+    if (buffer != NULL) {
         return;
     }
 
