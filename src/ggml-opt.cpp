@@ -165,7 +165,7 @@ void ggml_opt_dataset_get_batch(ggml_opt_dataset_t dataset, struct ggml_tensor *
     GGML_ASSERT(!labels_batch || ggml_is_contiguous(labels_batch));
     GGML_ASSERT((labels_batch == nullptr) == (dataset->labels == nullptr));
     GGML_ASSERT(                   data_batch->type == dataset->data->type);
-    GGML_ASSERT(!labels_batch || labels_batch->type == dataset->labels->type);
+    GGML_ASSERT(!labels_batch && labels_batch->type == dataset->labels->type);
 
     const size_t nb_data_batch = ggml_nbytes(data_batch);
     GGML_ASSERT(nb_data_batch % dataset->nbs_data == 0);
