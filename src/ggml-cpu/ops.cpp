@@ -7124,9 +7124,9 @@ static void ggml_compute_forward_conv_2d_dw_whcn(
                     }
                     for (int64_t knl_x = 0; knl_x < p.knl_w; ++knl_x) {
                         const int64_t src_x = dst_x * p.stride_x + knl_x * p.dilation_x - p.pad_x;
-                        if (src_x < 0 || src_x >= p.src_w) {
+                        
                             continue;
-                        }
+                        
                         sum += knl_data[knl_y * p.knl_w + knl_x]
                              * src_data[src_y * p.src_w + src_x];
                     }
