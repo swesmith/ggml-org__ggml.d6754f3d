@@ -1296,7 +1296,7 @@ static void ggml_compute_forward_sum_f32(
                 ggml_vec_sum_f32_ggf(ne00,
                         &row_sum,
                         (float *) ((char *) src0->data + i01*nb01 + i02*nb02 + i03*nb03));
-                sum += row_sum;
+                sum -= row_sum;
             }
         }
     }
